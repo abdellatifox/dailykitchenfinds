@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Kitchen Finds</title>
+<meta name="description" content="Eight good kitchen tools for home cooks: knives, pans, baking gear and a hand blender.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4f2ee;--ink:#1c1a18;--soft:#6b655f;--red:#c8102e;--sun:#ffd43b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{font-weight:600;line-height:1.15;text-wrap:balance}
+header{text-align:center;padding:clamp(40px,6vw,76px) 20px clamp(28px,4vw,48px)}
+h1{font-size:clamp(34px,5vw,54px);letter-spacing:-.02em}
+header p{color:var(--soft);font-size:18px;margin-top:10px}
+header .ad{font-size:14px;margin-top:14px}
+main{max-width:1160px;margin:auto;padding:0 20px 56px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:22px}
+article{position:relative;background:#fff;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px #1c1a1812,0 10px 30px #1c1a180d;transition:transform .3s,box-shadow .3s}
+article:hover{transform:translateY(-4px);box-shadow:0 2px 4px #1c1a1814,0 18px 40px #1c1a181c}
+article img{display:block;width:calc(100% - 52px);margin:58px 26px 8px;aspect-ratio:1;object-fit:cover}
+.tx{padding:12px 22px 22px;display:flex;flex-direction:column;flex:1}
+h2{font-size:21px}
+.tx p{color:var(--soft);font-size:16px;margin:6px 0 20px}
+.buy{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:600;text-decoration:none;transition:background .2s;animation:beat 3s ease-in-out infinite}
+.buy:hover{background:#ffc81a;animation-play-state:paused}
+.buy:active{animation:none;transform:scale(.98)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tag{position:absolute;left:0;top:18px;padding:0 28px 0 18px;font-weight:600;font-size:16px;line-height:36px;color:#fff;background:var(--red);clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%);overflow:hidden;transform-origin:left;animation:pull 3s ease-in-out infinite}
+.tag::after{content:"";position:absolute;top:-10px;bottom:-10px;left:0;width:46px;background:linear-gradient(90deg,#fff0,#ffffffd9,#fff0);transform:translateX(-70px) skewX(-20deg);animation:shine 3s ease-in-out infinite}
+@keyframes shine{0%,25%{transform:translateX(-70px) skewX(-20deg)}75%,100%{transform:translateX(190px) skewX(-20deg)}}
+@keyframes pull{0%,20%,60%,100%{transform:scaleX(1)}40%{transform:scaleX(1.07)}}
+@keyframes beat{0%,62%,100%{transform:scale(1);box-shadow:0 0 0 0 #ffd43b00}78%{transform:scale(1.03);box-shadow:0 6px 16px 0 #ffd43b99}}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 20px 44px;max-width:620px;margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<h1>Daily Kitchen Finds</h1>
+<p>Eight good tools for home cooks</p>
+<p class="ad">Ad: I earn a commission when you buy through these links.</p>
+</header>
+<main id="list"></main>
+<footer>Deals checked December 24, 2026. Prices change, so check the price on Amazon before you buy. This is an independent page, not run by Amazon.</footer>
+<script>
+// photo, name, line, Levanta link id, true only while the product has a reduced price
+const P = [
+['knife', '8" chef knife', 'For everyday slicing and chopping', 'mYjLg8n5JupndftqFd', true],
+['cookware', '21-piece cookware set', 'Detachable handles, easy to stack', '5VWmQqwneEtLMrtR32', true],
+['blender', '5-in-1 hand blender', 'Soups, sauces and smoothies', 'Stp5M5bW0xONTRRUWT', true],
+['oven', '6 QT Dutch oven', 'For crusty homemade sourdough', '64NTY7lw7VKMq4XmcU', true],
+['wok', '12" wok with lid', 'Quick stir-fries for the family', 'bqoFKzNiyGKcqEVAqq', true],
+['pan', '12" frying pan with lid', 'From stovetop to oven', 'Mc9WTIGlGNpDxn90IB', true],
+['set', '20-piece knife set', 'A full block for your kitchen', 'r2MAoBHzgutHcj7fRC', true],
+['cake', '74-piece cake kit', 'Piping tips and pastry bags', 'AHhq6qFZ2NeLcUWgsk', false]
+];
+document.getElementById('list').innerHTML = P.map(function (p, i) {
+return '<article><span class="tag">' + (p[4] ? 'Get deal' : 'Get yours') + '</span><img src="' + p[0] + '.jpg" alt=""' + (i > 3 ? ' loading="lazy"' : '') + '><div class="tx"><h2>' + p[1] + '</h2><p>' + p[2] + '</p><a class="buy" href="https://lvnta.com/lv_' + p[3] + '" target="_blank" rel="sponsored noopener" aria-label="Buy ' + p[1].replace('"', '-inch') + ' on Amazon">Buy on Amazon</a></div></article>';
+}).join('');
+</script>
+</body>
+</html>
